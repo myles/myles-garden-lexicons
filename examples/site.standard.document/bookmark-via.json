@@ -1,0 +1,27 @@
+{
+  "$type": "site.standard.document",
+  "site": "at://did:plc:lequzxcenrqczsr4gxexhmg4/site.standard.publication/3mnj4jj3ajo2f",
+  "path": "/2026/12/05/anti-ai-shaming",
+  "title": "Against AI-shaming",
+  "publishedAt": "2026-12-05T12:53:15-05:00",
+  "tags": ["llms", "person/lawrence-lessig", "person/simon-willison"],
+  "textContent": "Lawrence Lessig on shaming ordinary people for using AI to do the kind of writing that people in power already get help with.\n\nThe point is that we live in a society where all sorts of important people constantly use others to do their writing and speaking and preparation for speaking. All of us have adapted to that reality by ignoring the fact that the writing is not done exclusively by the person said to have written the work. All of us understand these important people have other people working for them.\nSo why don't ordinary people get the same privilege? [...]\nOr at least if we are, as a culture, going to start shaming ordinary people for using AI, then let's at least be consistent. If the relatively powerless are going to be shamed for using AI, let's shame the relatively powerful for using staff.\n\nI came across this in a post by Simon Willison.",
+  "content": {
+    "$type": "garden.myles.garden.post",
+    "postType": "bookmark",
+    "textFormat": "markdown",
+    "text": "[Lawrence Lessig](https://lessig.org) on [shaming ordinary people for using AI](https://x.com/lessig/status/2117700723345338412 \"Against AI-shaming\") to do the kind of writing that people in power already get help with.\n\n> The point is that we live in a society where all sorts of important people constantly use others to do their writing and speaking and preparation for speaking. All of us have adapted to that reality by ignoring the fact that the writing is not done exclusively by the person said to have written the work. All of us understand these important people have other people working for them.\n>\n> So why don't ordinary people get the same privilege? [...]\n>\n> Or at least if we are, as a culture, going to start shaming ordinary people for using AI, then let's at least be consistent. If the relatively powerless are going to be shamed for using AI, let's shame the relatively powerful for using staff.\n\nI came across this in [a post by Simon Willison](https://simonwillison.net/2026/Dec/5/lawrence-lessig/ \"A quote from Lawrence Lessig\").\n",
+    "bookmarkOf": {
+      "url": "https://x.com/lessig/status/2117700723345338412",
+      "title": "Against AI-shaming",
+      "author": "Lawrence Lessig",
+      "siteName": "X (formerly Twitter)",
+      "publishedAt": "2026-11-03T14:29:32-05:00"
+    },
+    "via": {
+      "$type": "garden.myles.garden.post#externalRef",
+      "url": "https://simonwillison.net/2026/Dec/5/lawrence-lessig/"
+    },
+    "visibility": "global"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$type": "site.standard.document",
+  "site": "at://did:plc:lequzxcenrqczsr4gxexhmg4/site.standard.publication/3mnj4jj3ajo2f",
+  "path": "/2026/11/02/is-microblogging-the-next-big-art-movement",
+  "title": "Is microblogging the next big art movement?",
+  "publishedAt": "2026-11-02T18:39:09-05:00",
+  "tags": ["indieweb"],
+  "textContent": "Sophia French on microblogging being the next big art movement:\n\nAs mega media players and their algorithms burrow themselves further into our lives, a return to the tactics of the early days of microblogging signals more than just nostalgic yearning. It could be the way forward for how artists share their work, process, and life online – on their own terms.",
+  "content": {
+    "$type": "garden.myles.garden.post",
+    "postType": "bookmark",
+    "textFormat": "markdown",
+    "text": "Sophia French on [microblogging being the next big art movement](https://plastermagazine.com/opinion/is-microblogging-the-next-big-art-movement/):\n\n> As mega media players and their algorithms burrow themselves further into our lives, a return to the tactics of the early days of microblogging signals more than just nostalgic yearning. It could be the way forward for how artists share their work, process, and life online – on their own terms.\n",
+    "bookmarkOf": {
+      "url": "https://plastermagazine.com/opinion/is-microblogging-the-next-big-art-movement/",
+      "title": "Is microblogging the next big art movement?",
+      "author": "Sophia French",
+      "siteName": "Plaster Magazine",
+      "publishedAt": "2026-10-21T16:04:08+00:00"
+    },
+    "mirrors": [
+      {
+        "uri": "at://did:plc:lequzxcenrqczsr4gxexhmg4/community.lexicon.bookmarks.bookmark/3n2caauzr5i2b",
+        "cid": "bafyreid46kdc5nd7gv5zx4g4xptyr47uy7djm4qg2uzdjmjfn5curqy3ke"
+      }
+    ],
+    "visibility": "global"
+  }
+}

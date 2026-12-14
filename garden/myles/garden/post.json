@@ -10,8 +10,13 @@
         "postType": {
           "type": "string",
           "maxLength": 64,
-          "description": "The kind of post. An article carries its title in the document's title, its summary in description and its cover in coverImage.",
-          "knownValues": ["note", "article"]
+          "description": "The kind of post. An article carries its title in the document's title, its summary in description and its cover in coverImage. A bookmark sets bookmarkOf, and its document title is the bookmarked page's title, or its URL when untitled.",
+          "knownValues": ["note", "article", "bookmark"]
+        },
+        "bookmarkOf": {
+          "type": "ref",
+          "ref": "#bookmarkOf",
+          "description": "The page this post bookmarks. Set when postType is 'bookmark'."
         },
         "identifier": {
           "type": "string",
@@ -41,6 +46,17 @@
           "description": "What the post replies to: a strong ref to an AT Protocol record, such as another site.standard.document, or an external URL. A strong ref pins one version, so it may stop resolving once that record is edited.",
           "refs": ["#externalRef", "com.atproto.repo.strongRef"]
         },
+        "via": {
+          "type": "union",
+          "description": "Where the author found what the post is about, e.g. another blog post linking to it. A strong ref pins one version, so it may stop resolving once that record is edited.",
+          "refs": ["#externalRef", "com.atproto.repo.strongRef"]
+        },
+        "mirrors": {
+          "type": "array",
+          "description": "Other records in the author's repo that mirror this post, e.g. a community.lexicon.bookmarks.bookmark. A strong ref pins one version, so it may stop resolving once that record is edited.",
+          "maxLength": 16,
+          "items": { "type": "ref", "ref": "com.atproto.repo.strongRef" }
+        },
         "media": {
           "type": "array",
           "description": "Images attached to the post, in display order.",
@@ -67,6 +83,30 @@
       "required": ["url"],
       "properties": {
         "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "bookmarkOf": {
+      "type": "object",
+      "description": "A bookmarked web page, with details copied when it was bookmarked.",
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "title": { "type": "string", "maxLength": 5000, "maxGraphemes": 500 },
+        "author": {
+          "type": "string",
+          "maxLength": 1000,
+          "maxGraphemes": 100
+        },
+        "siteName": {
+          "type": "string",
+          "maxLength": 1000,
+          "maxGraphemes": 100
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the bookmarked page was published."
+        }
       }
     },
     "image": {
