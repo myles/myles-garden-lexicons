@@ -1,0 +1,33 @@
+{
+  "$type": "site.standard.document",
+  "site": "at://did:plc:lequzxcenrqczsr4gxexhmg4/site.standard.publication/3mnj4jj3ajo2f",
+  "path": "/2026/06/06/they-them",
+  "title": "they/them",
+  "publishedAt": "2026-06-06T13:07:02-04:00",
+  "textContent": "Love this poem I found: They/Them (dedicated to Nex Benedict) If God created night & day & dawn, of course & dusk & the tangerine rosepink sunset & the deep amethyst twilight & the infact bright of morning the to perceive the world in binary is to forgo knowledge of the divine.",
+  "content": {
+    "$type": "garden.myles.garden.post",
+    "postType": "note",
+    "textFormat": "markdown",
+    "text": "Love this poem I found:\n\n> **They/Them**<br/>\n> _(dedicated to Nex Benedict)_\n>\n> If God created night & day<br/>\n> & dawn, of course<br/>\n> & dusk<br/>\n> & the tangerine rosepink sunset<br/>\n> & the deep amethyst twilight<br/>\n> & the infact bright of morning\n>\n> the to perceive the world in binary is to forgo knowledge of the divine.\n",
+    "media": [
+      {
+        "image": {
+          "$type": "blob",
+          "ref": {
+            "$link": "bafkreic5odv23uy3wlyr5vo2v5yhd3mcv2q2qcr6w4wcli2r5kegx4fr7e"
+          },
+          "mimeType": "image/jpeg",
+          "size": 113020
+        },
+        "alt": "A printed poem on cream-coloured paper, photographed close up. The title reads \"THEY/THEM\" in small caps, with an italic dedication to Nex Benedict beneath it. The poem is set in a serif typeface, its lines built from ampersands as it moves through times of day — dawn, dusk, sunset, twilight, morning — before closing on a two-line stanza about binary perception and the divine.",
+        "aspectRatio": {
+          "width": 867,
+          "height": 867
+        }
+      }
+    ],
+    "visibility": "global",
+    "syndication": ["https://www.are.na/block/46798475"]
+  }
+}

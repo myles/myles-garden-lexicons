@@ -1,0 +1,19 @@
+{
+  "$type": "site.standard.document",
+  "site": "at://did:plc:lequzxcenrqczsr4gxexhmg4/site.standard.publication/3mnj4jj3ajo2f",
+  "path": "/2026/12/14/reply-to-a-document",
+  "title": "Reply to a document",
+  "publishedAt": "2026-12-14T12:30:00-05:00",
+  "textContent": "Still thinking about this poem.",
+  "content": {
+    "$type": "garden.myles.garden.post",
+    "postType": "note",
+    "textFormat": "markdown",
+    "text": "Still thinking about this poem.\n",
+    "inReplyTo": {
+      "$type": "com.atproto.repo.strongRef",
+      "uri": "at://did:plc:lequzxcenrqczsr4gxexhmg4/site.standard.document/3mody4gk3bp2o",
+      "cid": "bafyreiaiiyq6r7h7r4oziwxvgs7uofl552m4qlh2mxbguklp7e273hr3n4"
+    }
+  }
+}

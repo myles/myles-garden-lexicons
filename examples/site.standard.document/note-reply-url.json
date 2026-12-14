@@ -1,0 +1,18 @@
+{
+  "$type": "site.standard.document",
+  "site": "at://did:plc:lequzxcenrqczsr4gxexhmg4/site.standard.publication/3mnj4jj3ajo2f",
+  "path": "/2026/12/14/reply-to-a-url",
+  "title": "Reply to a URL",
+  "publishedAt": "2026-12-14T12:00:00-05:00",
+  "textContent": "Agreed: the web is more than enough.",
+  "content": {
+    "$type": "garden.myles.garden.post",
+    "postType": "note",
+    "textFormat": "markdown",
+    "text": "Agreed: the web is more than enough.\n",
+    "inReplyTo": {
+      "$type": "garden.myles.garden.post#externalRef",
+      "url": "https://example.com/the-web-is-more-than-enough"
+    }
+  }
+}

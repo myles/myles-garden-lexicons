@@ -1,0 +1,144 @@
+{
+  "lexicon": 1,
+  "id": "garden.myles.garden.post",
+  "defs": {
+    "main": {
+      "type": "object",
+      "description": "A myles.garden post. Used as the content of a site.standard.document, which holds the title, summary, cover image, dates, path, tags and plain-text body.",
+      "required": ["postType", "text", "textFormat"],
+      "properties": {
+        "postType": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The kind of post. An article carries its title in the document's title, its summary in description and its cover in coverImage. A bookmark sets bookmarkOf, and its document title is the bookmarked page's title, or its URL when untitled.",
+          "knownValues": ["note", "article", "bookmark"]
+        },
+        "bookmarkOf": {
+          "type": "ref",
+          "ref": "#bookmarkOf",
+          "description": "The page this post bookmarks. Set when postType is 'bookmark'."
+        },
+        "identifier": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The post's myles.garden registry identifier, e.g. 'MB-404-34'."
+        },
+        "coverImageAlt": {
+          "type": "string",
+          "maxLength": 10000,
+          "maxGraphemes": 1000,
+          "description": "Alt text for the document's coverImage, which has no alt field of its own. Set only when coverImage is present."
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 20000,
+          "maxGraphemes": 10000,
+          "description": "The post's source body, in textFormat."
+        },
+        "textFormat": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "How to read text. 'markdown' is CommonMark with GitHub Flavored Markdown. 'mdx' is MDX source; its components only render on myles.garden. 'html' is an HTML fragment; sanitise it before rendering. Readers that don't support the format, including 'mdx' and any unknown value, should show the document's textContent, or link to the original post when textContent is missing.",
+          "knownValues": ["markdown", "mdx", "html"]
+        },
+        "inReplyTo": {
+          "type": "union",
+          "description": "What the post replies to: a strong ref to an AT Protocol record, such as another site.standard.document, or an external URL. A strong ref pins one version, so it may stop resolving once that record is edited.",
+          "refs": ["#externalRef", "com.atproto.repo.strongRef"]
+        },
+        "via": {
+          "type": "union",
+          "description": "Where the author found what the post is about, e.g. another blog post linking to it. A strong ref pins one version, so it may stop resolving once that record is edited.",
+          "refs": ["#externalRef", "com.atproto.repo.strongRef"]
+        },
+        "mirrors": {
+          "type": "array",
+          "description": "Other records in the author's repo that mirror this post, e.g. a community.lexicon.bookmarks.bookmark. A strong ref pins one version, so it may stop resolving once that record is edited.",
+          "maxLength": 16,
+          "items": { "type": "ref", "ref": "com.atproto.repo.strongRef" }
+        },
+        "media": {
+          "type": "array",
+          "description": "Images attached to the post, in display order.",
+          "maxLength": 20,
+          "items": { "type": "ref", "ref": "#image" }
+        },
+        "visibility": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Where myles.garden lists the post. 'global': everywhere. 'stream': the Stream only. 'direct': only at its canonical URL. Omitted means 'global'. This controls listing on myles.garden only: every post stays publicly readable over AT Protocol.",
+          "knownValues": ["global", "stream", "direct"]
+        },
+        "syndication": {
+          "type": "array",
+          "description": "URLs of copies of the post on other sites.",
+          "maxLength": 32,
+          "items": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "externalRef": {
+      "type": "object",
+      "description": "A web page outside the AT Protocol.",
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "bookmarkOf": {
+      "type": "object",
+      "description": "A bookmarked web page, with details copied when it was bookmarked.",
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "title": { "type": "string", "maxLength": 5000, "maxGraphemes": 500 },
+        "author": {
+          "type": "string",
+          "maxLength": 1000,
+          "maxGraphemes": 100
+        },
+        "siteName": {
+          "type": "string",
+          "maxLength": 1000,
+          "maxGraphemes": 100
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the bookmarked page was published."
+        }
+      }
+    },
+    "image": {
+      "type": "object",
+      "required": ["image", "alt"],
+      "properties": {
+        "image": {
+          "type": "blob",
+          "accept": ["image/*"],
+          "maxSize": 1000000
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 10000,
+          "maxGraphemes": 1000,
+          "description": "Alt text describing the image."
+        },
+        "aspectRatio": {
+          "type": "ref",
+          "ref": "#aspectRatio",
+          "description": "Lets readers reserve space before the image loads."
+        }
+      }
+    },
+    "aspectRatio": {
+      "type": "object",
+      "description": "Width and height, in pixels or as a reduced ratio, e.g. 4 by 3.",
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}
