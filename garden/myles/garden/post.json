@@ -22,7 +22,7 @@
         "textFormat": {
           "type": "string",
           "maxLength": 64,
-          "description": "How to read text. 'markdown' is CommonMark with GitHub Flavored Markdown. 'mdx' is MDX source; its components only render on myles.garden, so other readers should show the document's textContent instead. 'html' is an HTML fragment; sanitise it before rendering.",
+          "description": "How to read text. 'markdown' is CommonMark with GitHub Flavored Markdown. 'mdx' is MDX source; its components only render on myles.garden. 'html' is an HTML fragment; sanitise it before rendering. Readers that don't support the format, including 'mdx' and any unknown value, should show the document's textContent, or link to the original post when textContent is missing.",
           "knownValues": ["markdown", "mdx", "html"]
         },
         "inReplyTo": {
@@ -39,7 +39,7 @@
         "visibility": {
           "type": "string",
           "maxLength": 64,
-          "description": "Where myles.garden lists the post. 'global': everywhere. 'stream': the Stream only. 'direct': only at its canonical URL. Omitted means 'global'.",
+          "description": "Where myles.garden lists the post. 'global': everywhere. 'stream': the Stream only. 'direct': only at its canonical URL. Omitted means 'global'. This controls listing on myles.garden only: every post stays publicly readable over AT Protocol.",
           "knownValues": ["global", "stream", "direct"]
         },
         "syndication": {
@@ -72,7 +72,21 @@
           "maxLength": 10000,
           "maxGraphemes": 1000,
           "description": "Alt text describing the image."
+        },
+        "aspectRatio": {
+          "type": "ref",
+          "ref": "#aspectRatio",
+          "description": "Lets readers reserve space before the image loads."
         }
+      }
+    },
+    "aspectRatio": {
+      "type": "object",
+      "description": "Width and height, in pixels or as a reduced ratio, e.g. 4 by 3.",
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
       }
     }
   }

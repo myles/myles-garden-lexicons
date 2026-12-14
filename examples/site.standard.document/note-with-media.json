@@ -20,7 +20,11 @@
           "mimeType": "image/jpeg",
           "size": 113020
         },
-        "alt": "A printed poem on cream-coloured paper, photographed close up. The title reads \"THEY/THEM\" in small caps, with an italic dedication to Nex Benedict beneath it. The poem is set in a serif typeface, its lines built from ampersands as it moves through times of day — dawn, dusk, sunset, twilight, morning — before closing on a two-line stanza about binary perception and the divine."
+        "alt": "A printed poem on cream-coloured paper, photographed close up. The title reads \"THEY/THEM\" in small caps, with an italic dedication to Nex Benedict beneath it. The poem is set in a serif typeface, its lines built from ampersands as it moves through times of day — dawn, dusk, sunset, twilight, morning — before closing on a two-line stanza about binary perception and the divine.",
+        "aspectRatio": {
+          "width": 867,
+          "height": 867
+        }
       }
     ],
     "visibility": "global",
