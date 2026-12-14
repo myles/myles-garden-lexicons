@@ -1,0 +1,16 @@
+{
+  "$type": "site.standard.document",
+  "site": "at://did:plc:lequzxcenrqczsr4gxexhmg4/site.standard.publication/3mnj4jj3ajo2f",
+  "path": "/2026/12/05/ssh",
+  "title": "ssh.myles.garden",
+  "publishedAt": "2026-12-05T16:11:47-05:00",
+  "tags": ["ssh-myles-garden"],
+  "textContent": "I made a version of this website that you can visit in your terminal. open it up and type: ssh ssh.myles.garden come poke around.",
+  "content": {
+    "$type": "garden.myles.garden.post",
+    "postType": "note",
+    "textFormat": "markdown",
+    "text": "I made a version of this website that you can visit in your terminal. open it up\nand type:\n\n```bash\nssh ssh.myles.garden\n```\n\ncome poke around.\n",
+    "visibility": "global"
+  }
+}

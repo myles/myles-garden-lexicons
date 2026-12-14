@@ -1,0 +1,79 @@
+{
+  "lexicon": 1,
+  "id": "garden.myles.garden.post",
+  "defs": {
+    "main": {
+      "type": "object",
+      "description": "A myles.garden post. Used as the content of a site.standard.document, which holds the title, dates, path, tags and plain-text body.",
+      "required": ["postType", "text", "textFormat"],
+      "properties": {
+        "postType": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The kind of post.",
+          "knownValues": ["note"]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 20000,
+          "maxGraphemes": 10000,
+          "description": "The post's source body, in textFormat."
+        },
+        "textFormat": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "How to read text. 'markdown' is CommonMark with GitHub Flavored Markdown. 'mdx' is MDX source; its components only render on myles.garden, so other readers should show the document's textContent instead. 'html' is an HTML fragment; sanitise it before rendering.",
+          "knownValues": ["markdown", "mdx", "html"]
+        },
+        "inReplyTo": {
+          "type": "union",
+          "description": "What the post replies to: a strong ref to an AT Protocol record, such as another site.standard.document, or an external URL. A strong ref pins one version, so it may stop resolving once that record is edited.",
+          "refs": ["#externalRef", "com.atproto.repo.strongRef"]
+        },
+        "media": {
+          "type": "array",
+          "description": "Images attached to the post, in display order.",
+          "maxLength": 20,
+          "items": { "type": "ref", "ref": "#image" }
+        },
+        "visibility": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Where myles.garden lists the post. 'global': everywhere. 'stream': the Stream only. 'direct': only at its canonical URL. Omitted means 'global'.",
+          "knownValues": ["global", "stream", "direct"]
+        },
+        "syndication": {
+          "type": "array",
+          "description": "URLs of copies of the post on other sites.",
+          "maxLength": 32,
+          "items": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "externalRef": {
+      "type": "object",
+      "description": "A web page outside the AT Protocol.",
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "image": {
+      "type": "object",
+      "required": ["image", "alt"],
+      "properties": {
+        "image": {
+          "type": "blob",
+          "accept": ["image/*"],
+          "maxSize": 1000000
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 10000,
+          "maxGraphemes": 1000,
+          "description": "Alt text describing the image."
+        }
+      }
+    }
+  }
+}
