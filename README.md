@@ -17,7 +17,7 @@ Example records live under [`examples/`](./examples/), one folder per namespace.
 
 ## Checks
 
-CI runs the same npm scripts you can run locally. You need Node, `jq`, and Go; the first goat command builds a pinned goat into `.bin/`.
+CI runs the same npm scripts you can run locally. You need Node, `jq`, and Go; the first goat command installs a pinned goat into `.bin/`.
 
 | Script              | Runs                                                                  |
 | ------------------- | --------------------------------------------------------------------- |
