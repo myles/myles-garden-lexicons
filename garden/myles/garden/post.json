@@ -4,14 +4,25 @@
   "defs": {
     "main": {
       "type": "object",
-      "description": "A myles.garden post. Used as the content of a site.standard.document, which holds the title, dates, path, tags and plain-text body.",
+      "description": "A myles.garden post. Used as the content of a site.standard.document, which holds the title, summary, cover image, dates, path, tags and plain-text body.",
       "required": ["postType", "text", "textFormat"],
       "properties": {
         "postType": {
           "type": "string",
           "maxLength": 64,
-          "description": "The kind of post.",
-          "knownValues": ["note"]
+          "description": "The kind of post. An article carries its title in the document's title, its summary in description and its cover in coverImage.",
+          "knownValues": ["note", "article"]
+        },
+        "identifier": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The post's myles.garden registry identifier, e.g. 'MB-404-34'."
+        },
+        "coverImageAlt": {
+          "type": "string",
+          "maxLength": 10000,
+          "maxGraphemes": 1000,
+          "description": "Alt text for the document's coverImage, which has no alt field of its own. Set only when coverImage is present."
         },
         "text": {
           "type": "string",
