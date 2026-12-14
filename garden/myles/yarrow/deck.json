@@ -36,12 +36,17 @@
             "maxLength": 200,
             "items": { "type": "ref", "ref": "#card" }
           },
-          "interpretations": {
+          "interpretationSet": {
             "type": "string",
             "format": "at-uri",
             "description": "The deck author's interpretationSet. Used as a fallback, and the only source of meanings for custom cards."
           },
-          "createdAt": { "type": "string", "format": "datetime" }
+          "createdAt": { "type": "string", "format": "datetime" },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the record last changed."
+          }
         }
       }
     },

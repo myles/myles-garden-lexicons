@@ -29,7 +29,12 @@
             "type": "ref",
             "ref": "garden.myles.yarrow.defs#meaning"
           },
-          "createdAt": { "type": "string", "format": "datetime" }
+          "createdAt": { "type": "string", "format": "datetime" },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the record last changed."
+          }
         }
       }
     }

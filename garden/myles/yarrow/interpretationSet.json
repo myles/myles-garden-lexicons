@@ -21,7 +21,12 @@
             "format": "at-uri",
             "description": "Set when the whole set is written for one deck."
           },
-          "createdAt": { "type": "string", "format": "datetime" }
+          "createdAt": { "type": "string", "format": "datetime" },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the record last changed."
+          }
         }
       }
     }

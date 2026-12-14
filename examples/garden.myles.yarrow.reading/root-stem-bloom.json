@@ -32,7 +32,7 @@
         "description": "DRAFT: what carries it now.",
         "layout": { "x": 7, "y": 7 }
       },
-      "cardId": "eight-of-pentacles",
+      "cardId": "eightOfPentacles",
       "cardName": "Eight of Pentacles",
       "orientation": "upright"
     },
@@ -54,7 +54,7 @@
         "description": "DRAFT: one possible thing it could grow toward. The three blooms are alternatives, not a sequence.",
         "layout": { "x": 7, "y": 2 }
       },
-      "cardId": "three-of-cups",
+      "cardId": "threeOfCups",
       "cardName": "Three of Cups",
       "orientation": "reversed"
     },
@@ -65,7 +65,7 @@
         "description": "DRAFT: one possible thing it could grow toward. The three blooms are alternatives, not a sequence.",
         "layout": { "x": 12, "y": 2 }
       },
-      "cardId": "ace-of-wands",
+      "cardId": "aceOfWands",
       "cardName": "Ace of Wands",
       "orientation": "upright"
     }
