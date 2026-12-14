@@ -47,20 +47,18 @@
             "description": "Anything a borrower should know, e.g. 'signed copy, please be gentle'."
           },
           "image": {
-            "type": "blob",
-            "accept": ["image/png", "image/jpeg", "image/webp"],
-            "maxSize": 1000000,
+            "type": "ref",
+            "ref": "garden.myles.lending.defs#image",
             "description": "Photo of the item. Useful when there's no subject to take a cover from."
-          },
-          "imageAlt": {
-            "type": "string",
-            "maxLength": 10000,
-            "maxGraphemes": 1000,
-            "description": "Alt text for image."
           },
           "createdAt": {
             "type": "string",
             "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the item last changed, e.g. isLendable."
           }
         }
       }

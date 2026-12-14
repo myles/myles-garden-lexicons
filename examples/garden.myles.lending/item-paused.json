@@ -1,8 +1,8 @@
 {
   "$type": "garden.myles.lending.item",
-  "condition": "garden.myles.lending.defs#worn",
+  "condition": "worn",
   "createdAt": "2026-11-20T15:10:42.918Z",
   "isLendable": false,
-  "kind": "garden.myles.lending.defs#boardGame",
+  "kind": "boardGame",
   "name": "Wingspan"
 }

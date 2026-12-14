@@ -5,101 +5,59 @@
   "defs": {
     "loanStatus": {
       "type": "string",
-      "description": "Where a loan is in its lifecycle.",
+      "description": "Where a loan is in its lifecycle. approved: the lender has agreed, and the item hasn't been handed over yet. declined: the lender has turned down the request. cancelled: called off before hand-over, e.g. the borrower withdrew. active: the item is with the borrower. returned: the item is back with the lender. lost: the item isn't coming back.",
       "knownValues": [
-        "garden.myles.lending.defs#approved",
-        "garden.myles.lending.defs#declined",
-        "garden.myles.lending.defs#cancelled",
-        "garden.myles.lending.defs#active",
-        "garden.myles.lending.defs#returned",
-        "garden.myles.lending.defs#lost"
+        "approved",
+        "declined",
+        "cancelled",
+        "active",
+        "returned",
+        "lost"
       ]
-    },
-    "approved": {
-      "type": "token",
-      "description": "The lender has agreed to the loan. The item hasn't been handed over yet."
-    },
-    "declined": {
-      "type": "token",
-      "description": "The lender has turned down the request. The item won't be lent."
-    },
-    "cancelled": {
-      "type": "token",
-      "description": "Called off before the item was handed over, e.g. the borrower withdrew their request."
-    },
-    "active": {
-      "type": "token",
-      "description": "The item is with the borrower."
-    },
-    "returned": {
-      "type": "token",
-      "description": "The item is back with the lender."
-    },
-    "lost": {
-      "type": "token",
-      "description": "The item isn't coming back."
     },
     "itemKind": {
       "type": "string",
-      "description": "What sort of thing an item is.",
+      "description": "What sort of thing an item is. book: a book, comic or zine. boardGame: a board, card or tabletop game. videoGame: a physical copy of a video game. film: a film or TV series on disc. music: a record, CD or tape. tool: a tool or piece of equipment. other: anything else.",
       "knownValues": [
-        "garden.myles.lending.defs#book",
-        "garden.myles.lending.defs#boardGame",
-        "garden.myles.lending.defs#videoGame",
-        "garden.myles.lending.defs#film",
-        "garden.myles.lending.defs#music",
-        "garden.myles.lending.defs#tool",
-        "garden.myles.lending.defs#other"
+        "book",
+        "boardGame",
+        "videoGame",
+        "film",
+        "music",
+        "tool",
+        "other"
       ]
-    },
-    "book": {
-      "type": "token",
-      "description": "A book, comic or zine."
-    },
-    "boardGame": {
-      "type": "token",
-      "description": "A board, card or tabletop game."
-    },
-    "videoGame": {
-      "type": "token",
-      "description": "A physical copy of a video game."
-    },
-    "film": {
-      "type": "token",
-      "description": "A film or TV series on disc."
-    },
-    "music": {
-      "type": "token",
-      "description": "A record, CD or tape."
-    },
-    "tool": {
-      "type": "token",
-      "description": "A tool or piece of equipment."
-    },
-    "other": {
-      "type": "token",
-      "description": "Anything else."
     },
     "itemCondition": {
       "type": "string",
-      "description": "Rough physical condition.",
-      "knownValues": [
-        "garden.myles.lending.defs#likeNew",
-        "garden.myles.lending.defs#good",
-        "garden.myles.lending.defs#worn"
-      ]
+      "description": "Rough physical condition. likeNew: barely used. good: some wear, nothing missing. worn: well loved, still works.",
+      "knownValues": ["likeNew", "good", "worn"]
     },
-    "likeNew": {
-      "type": "token",
-      "description": "Barely used."
+    "image": {
+      "type": "object",
+      "required": ["image", "alt"],
+      "properties": {
+        "image": {
+          "type": "blob",
+          "accept": ["image/png", "image/jpeg", "image/webp"],
+          "maxSize": 1000000
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 10000,
+          "maxGraphemes": 1000,
+          "description": "Alt text describing the photo."
+        },
+        "aspectRatio": { "type": "ref", "ref": "#aspectRatio" }
+      }
     },
-    "good": {
-      "type": "token",
-      "description": "Some wear, nothing missing."
-    },
-    "worn": {
-      "type": "token",
-      "description": "Well loved. Still works."
+    "aspectRatio": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
     }
   }
 }

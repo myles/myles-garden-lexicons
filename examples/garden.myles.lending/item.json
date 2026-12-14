@@ -1,8 +1,8 @@
 {
   "$type": "garden.myles.lending.item",
-  "condition": "garden.myles.lending.defs#good",
+  "condition": "good",
   "createdAt": "2026-11-20T15:02:11.204Z",
-  "kind": "garden.myles.lending.defs#book",
+  "kind": "book",
   "loanDays": 21,
   "name": "The Left Hand of Darkness",
   "note": "Signed copy, please be gentle.",
