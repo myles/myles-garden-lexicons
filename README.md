@@ -11,13 +11,14 @@ Lexicon JSON documents live under `garden/myles/<namespace>/`.
 | Namespace                                         | Covers                    | Used by                                 |
 | ------------------------------------------------- | ------------------------- | --------------------------------------- |
 | [`garden.myles.aster`](./garden/myles/aster/)     | Natal chart (birth chart) | [Aster](https://aster.myles.garden)     |
+| [`garden.myles.yarrow`](./garden/myles/yarrow/)   | Tarot spreads and cards   | [Yarrow](https://yarrow.myles.garden)   |
 | [`garden.myles.lending`](./garden/myles/lending/) | Tracking borrowed items   | [lending](https://lending.myles.garden) |
 
 Example records live under [`examples/`](./examples/), one folder per namespace. CI validates them against the lexicons on each branch.
 
 ## Checks
 
-CI runs the same npm scripts you can run locally. You need Node, `jq`, and Go; the first goat command builds a pinned goat into `.bin/`.
+CI runs the same npm scripts you can run locally. You need Node, `jq`, and Go; the first goat command installs a pinned goat into `.bin/`.
 
 | Script              | Runs                                                                  |
 | ------------------- | --------------------------------------------------------------------- |

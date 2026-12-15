@@ -42,8 +42,8 @@ jobs:
         with:
           go-version: stable
 
-      # Builds the pinned goat now, so later steps time only themselves.
-      - name: Build goat
+      # Installs the pinned goat now, so later steps time only themselves.
+      - name: Install goat
         run: scripts/goat.sh --version
 
       - name: Lint
