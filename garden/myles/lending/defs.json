@@ -1,0 +1,63 @@
+{
+  "lexicon": 1,
+  "id": "garden.myles.lending.defs",
+  "description": "Shared definitions for garden.myles.lending records.",
+  "defs": {
+    "loanStatus": {
+      "type": "string",
+      "description": "Where a loan is in its lifecycle. approved: the lender has agreed, and the item hasn't been handed over yet. declined: the lender has turned down the request. cancelled: called off before hand-over, e.g. the borrower withdrew. active: the item is with the borrower. returned: the item is back with the lender. lost: the item isn't coming back.",
+      "knownValues": [
+        "approved",
+        "declined",
+        "cancelled",
+        "active",
+        "returned",
+        "lost"
+      ]
+    },
+    "itemKind": {
+      "type": "string",
+      "description": "What sort of thing an item is. book: a book, comic or zine. boardGame: a board, card or tabletop game. videoGame: a physical copy of a video game. film: a film or TV series on disc. music: a record, CD or tape. tool: a tool or piece of equipment. other: anything else.",
+      "knownValues": [
+        "book",
+        "boardGame",
+        "videoGame",
+        "film",
+        "music",
+        "tool",
+        "other"
+      ]
+    },
+    "itemCondition": {
+      "type": "string",
+      "description": "Rough physical condition. likeNew: barely used. good: some wear, nothing missing. worn: well loved, still works.",
+      "knownValues": ["likeNew", "good", "worn"]
+    },
+    "image": {
+      "type": "object",
+      "required": ["image", "alt"],
+      "properties": {
+        "image": {
+          "type": "blob",
+          "accept": ["image/png", "image/jpeg", "image/webp"],
+          "maxSize": 1000000
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 10000,
+          "maxGraphemes": 1000,
+          "description": "Alt text describing the photo."
+        },
+        "aspectRatio": { "type": "ref", "ref": "#aspectRatio" }
+      }
+    },
+    "aspectRatio": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}
